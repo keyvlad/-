@@ -239,6 +239,8 @@ p {
   flex-direction: column;
   gap: 80px;
   padding-top: 160px;
+  max-height: 767px;
+  height: 100%;
 }
 
 .categories__header {
@@ -266,7 +268,6 @@ p {
 .categories__title {
   width: 238px;
   font-size: 48px;
-  height: 58px;
 }
 
 .categories__grid {
@@ -358,7 +359,7 @@ p {
 .recipe-card__image-wrapper {
   display: flex;
   flex-direction: column;
-  width: 400px;
+  max-width: 400px;
   height: 416px;
   border-radius: 20px;
   background: linear-gradient(180deg, #ffffff 0%, #e9f9fd 100%);
@@ -498,28 +499,30 @@ p {
 
 .recipe-card__favorite {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 18px;
+  right: 22px;
   width: 48px;
   height: 48px;
-  padding: 0;
-  border: none;
   border-radius: 50%;
   background-color: #ffffff;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  z-index: 2;
 }
 
-.recipe-card__favorite-icon {
-  width: 48px;
-  height: 48px;
-  display: block;
-}
 .recipe-card__favorite--left {
   top: 18px;
   right: 18px;
+}
+
+.recipe-card__favorite-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
 }
 
 .recipe-card__img-box {
@@ -803,23 +806,87 @@ p {
 .recipe-card__meta-icon--mobile {
   display: none;
 }
-.instagram__image-mobile{
+.instagram__image-mobile {
   display: none;
 }
-.food-card__img-mobile{
+.food-card__img-mobile {
   display: none;
 }
-.food-card__img{
+.food-card__img {
   display: flex;
 }
 
-
-.ins{
+.ins {
   max-width: 22px;
   max-height: 22px;
 }
 
-@media (max-width: 1250px) {
+.hero-img-tablet {
+  display: none;
+}
+
+.hero__badge-circle--desktop {
+  display: block;
+}
+
+.hero__badge-circle--tablet,
+.hero__badge-circle--mobile {
+  display: none;
+}
+.hero__tag-icon.hero__tag-icon--desktop {
+  display: inline-block;
+}
+
+.hero__tag-icon.hero__tag-icon--mobile,
+.hero__tag-icon.hero__tag-icon--tablet {
+  display: none;
+}
+.hero__btn-icon--desktop {
+  display: inline-block;
+}
+
+.hero__btn-icon--mobile,
+.hero__btn-icon--tablet {
+  display: none;
+}
+
+.recipe-card__image-mobile,
+.recipe-card__image-mobile--tablet {
+  display: none;
+}
+.healthy-banner__bg--tablet {
+  display: none;
+}
+.healthy-banner {
+  position: relative;
+  overflow: hidden;
+}
+.recipe-card__meta-icon--tablet {
+  display: none;
+}
+.instagram__image-mobile,
+.instagram__image--tablet {
+  display: none;
+}
+.food-card__img--tablet {
+  display: none;
+}
+.header__burger {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.header__burger {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1280px) {
   .chef__image {
     max-width: 100%;
   }
@@ -832,19 +899,22 @@ p {
   .instagram__gallery {
     gap: 20px;
   }
+  .recipe-feed__list {
+    max-width: 280px;
+  }
 }
 
 @media (max-width: 1100px) {
 }
 
 @media (max-width: 992px) {
-  .instagram__image-mobile{
+  .instagram__image-mobile {
     display: flex;
   }
 
   .recipe-card__favorite {
     top: 11px;
-    right: 25px;
+    right: 14px;
   }
   .hero__image {
     position: relative;
@@ -888,7 +958,8 @@ p {
   .hero__card {
     display: flex;
     margin: 0 auto;
-    width: 912px;
+    max-width: 912px;
+    margin-top: 32px;
   }
   .categories {
     margin: 0 auto;
@@ -900,7 +971,6 @@ p {
   }
   .categories__title {
     width: 180px;
-    height: 44px;
     font-size: 36px;
   }
   .categories__link-text {
@@ -930,6 +1000,7 @@ p {
   }
   .categories__header {
     max-width: 912px;
+    width: 100%;
     height: 56px;
   }
   .author__name {
@@ -1087,84 +1158,605 @@ p {
   .chef__title {
     padding-top: 0px;
   }
-  .instagram__title{
+  .instagram__title {
     font-size: 36px;
     font-weight: 600;
   }
-  .instagram__text{
+  .instagram__text {
     max-width: 640px;
     max-height: 62px;
   }
   .instagram__header {
     padding-bottom: 40px;
   }
-  .instagram__image{
+  .instagram__image {
     display: none;
   }
-  .instagram__button{
+  .instagram__button {
     max-width: 213px;
     max-height: 56px;
   }
-  .instagram__btn-text{
+  .instagram__btn-text {
     margin-right: 14px;
     font-size: 14px;
   }
 
-  .ins{
+  .ins {
     max-width: 20px;
     max-height: 20px;
   }
-  .recipe-feed__heading{
+  .recipe-feed__heading {
     font-size: 36px;
     width: 420px;
   }
-  .recipe-feed__wrapper{
+  .recipe-feed__wrapper {
+    display: flex;
+    justify-content: center;
     gap: 40px;
   }
-  .hero__text{
+  .hero__text {
     max-width: 452px;
   }
-  .food-card__img-mobile{
+  .food-card__img-mobile {
     display: flex;
-    border-radius: 15px ;
+    border-radius: 15px;
   }
-  .food-card__img{
+  .food-card__img {
     display: none;
   }
-  .recipe-feed__list{
+  .recipe-feed__list {
     max-width: 210px;
     max-height: 266px;
   }
-  .food-card__heading{
+  .food-card__heading {
     font-size: 16px;
     max-height: 66px;
   }
-  .food-card__body{
+  .food-card__body {
     display: flex;
     flex-direction: column;
     height: 100%;
   }
   .food-card__details {
-  margin-top: auto;
-}
-.hero__tag-text{
-  font-size: 13px;
-}
-.recipes__grid .recipe-card__favorite {
-  top: 12px;
-  right: 26px;
-}
+    margin-top: auto;
+  }
+  .hero__tag-text {
+    font-size: 13px;
+  }
+  .recipes__grid .recipe-card__favorite {
+    top: 12px;
+    right: 28px;
+  }
+  .recipe-feed__inner {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+  }
+  .subscribe__content {
+    padding-top: 56px;
+  }
+  .subscribe {
+    width: 95%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    background-image: url("photo/Group 888.svg");
+    display: flex;
+    justify-content: center;
+    min-height: 358px;
+    background-repeat: no-repeat;
+    background-color: #e7f9fd;
+    background-position: center bottom;
+    background-size: 100% auto;
+    border-radius: 40px;
+    margin-top: 96px;
+  }
+  .subscribe__text {
+    max-width: 550px;
+  }
+  .footer__bottom {
+    gap: 220px;
+  }
+  .footer {
+    width: 95%;
+    max-width: 990px;
+    padding-top: 96px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-img-tablet {
+    display: none;
+  }
+  .hero__tag-icon.hero__tag-icon--desktop,
+  .hero__tag-icon.hero__tag-icon--tablet {
+    display: none;
+  }
 
-/* Для іншого блоку/секції — інше зміщення */
-.recipe-feed__list .recipe-card__favorite {
-  top: 16px;
-  right: 16px;
-}
+  .hero__tag-icon.hero__tag-icon--mobile {
+    display: inline-block;
+  }
+  .hero__btn-icon--desktop,
+  .hero__btn-icon--tablet {
+    display: none;
+  }
 
+  .hero__btn-icon--mobile {
+    display: inline-block;
+  }
 }
-
 @media (max-width: 768px) {
+  .header {
+    max-width: 750px;
+    max-height: 144px;
+    padding: 24px 0 37px 0;
+  }
+  .header__container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 24px;
+  }
+
+  .header__nav {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+  .hero__card {
+    flex-wrap: wrap;
+    max-width: 768px;
+    height: 1000px;
+  }
+  .hero-img-mobile {
+    width: 100%;
+    max-width: 100%;
+  }
+  .hero__info {
+    min-width: 590px;
+  }
+  .hero__content {
+    max-width: 768px;
+    height: 472px;
+  }
+  .hero-img-mobile {
+    display: none;
+  }
+  .hero__description {
+    max-width: 1000px;
+    width: 100%;
+  }
+  .hero__image .hero-img-desktop,
+  .hero__image .hero-img-mobile {
+    display: none;
+  }
+  .hero__image {
+    max-width: 1000px;
+  }
+  .hero__content {
+    width: 100%;
+    max-width: 768px;
+    height: 495px;
+    box-sizing: border-box;
+  }
+  .hero__badge-circle--desktop,
+  .hero__badge-circle--mobile {
+    display: none;
+  }
+
+  .hero__badge-circle--tablet {
+    display: block;
+  }
+  .hero__badge-circle {
+    top: 200px;
+    left: 84.5%;
+    width: 110px;
+    height: 110px;
+  }
+  .hero__tag-icon.hero__tag-icon--desktop,
+  .hero__tag-icon.hero__tag-icon--mobile {
+    display: none;
+  }
+
+  .hero__tag-icon.hero__tag-icon--tablet {
+    display: inline-block;
+  }
+  .hero__btn-icon--desktop,
+  .hero__btn-icon--mobile {
+    display: none;
+  }
+
+  .hero__btn-icon--tablet {
+    display: inline-block;
+  }
+  .hero__meta {
+    max-width: 260px;
+  }
+  .categories {
+    width: 738px;
+    height: 600px;
+  }
+  .categories__container {
+    display: flex;
+    width: 738px;
+    height: 500px;
+    flex-wrap: wrap;
+  }
+  .categories__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 180px);
+
+    row-gap: 40px;
+    width: 100%;
+    height: auto;
+    margin-left: 44px;
+    margin-right: 44px;
+  }
+  .category-card {
+    width: 180px;
+    height: 202px;
+  }
+  .recipes__title {
+    font-size: 36px;
+  }
+  .recipes__description {
+    max-width: 630px;
+  }
+  .recipe-card__image-wrapper {
+    width: 100%;
+    max-width: 340px;
+  }
+  .recipe-card__image,
+  .recipe-card__image-mobile {
+    display: none;
+  }
+
+  .recipe-card__image-mobile--tablet {
+    display: block;
+
+    height: auto;
+  }
+  .healthy-banner__bg,
+  .healthy-banner__image {
+    display: none;
+  }
+
+  .healthy-banner__bg--tablet {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .healthy-banner {
+    width: 100%;
+    max-width: 340px;
+  }
+  .healthy-banner__bg--tablet {
+    display: block;
+    position: absolute;
+    top: 0; /* або інше значення, щоб підняти вище */
+  }
+
+  /* Текст і посилання поверх картинки */
+  .healthy-banner__title,
+  .healthy-banner__link {
+    position: relative;
+    z-index: 1;
+  }
+  .recipes__grid {
+    display: flex;
+    justify-content: space-around;
+  }
+  .recipe-card__meta {
+    margin-top: 25px;
+  }
+  .recipe-card__meta-icon,
+  .recipe-card__meta-icon--mobile {
+    display: none;
+  }
+
+  .recipe-card__meta-icon--tablet {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+  }
+  .chef {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+
+  .chef__content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .chef__image-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .chef__image {
+    width: 100%;
+    max-width: 704px;
+  }
+  .chef__text {
+    max-width: 630px;
+  }
+  .instagram__header {
+    gap: 72px;
+  }
+
+  .instagram__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-bottom: 42px;
+  }
+  .instagram__image,
+  .instagram__image-mobile {
+    display: none;
+  }
+
+  .instagram__image--tablet {
+    display: block;
+  }
+  .instagram__button {
+    margin-bottom: 50px;
+  }
+  .recipe-feed__wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 64px;
+  }
+
+  .hero__text {
+    max-width: 669px;
+  }
+  .food-card__img,
+  .food-card__img-mobile {
+    display: none;
+  }
+
+  .food-card__img--tablet {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .recipe-feed__list {
+    max-width: 340px;
+    max-height: 470px;
+    height: 100%;
+  }
+  .food-card__heading {
+    margin-top: 18px;
+    margin-bottom: 28px;
+  }
+  .recipe-feed__inner {
+    justify-content: space-around;
+  }
+  .food-card__heading {
+    font-size: 21px;
+    max-width: 340px;
+  }
+  .subscribe__text {
+    max-width: 500px;
+  }
+  .subscribe {
+    background-image: url("photo/Photo222.svg");
+
+    height: 544px;
+    background-repeat: no-repeat;
+  }
+  .subscribe__title {
+    padding-bottom: 74px;
+  }
+  .footer__brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .footer__nav {
+    width: 100%;
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+  }
+  .footer__nav {
+    max-width: 400px;
+  }
 }
 
-@media (max-width: 579px) {
+@media (max-width: 576px) {
+  .header__burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header__container {
+    position: relative;
+  }
+
+  .header__social {
+    display: none;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 1;
+  }
+
+  .header__social.header__social--open {
+    display: flex;
+  }
+
+  .header__nav {
+    display: flex;
+    justify-content: space-between;
+  }
+  .hero__info {
+    min-width: 309px;
+  }
+  .hero__description {
+    width: 309px;
+  }
+  .hero__content {
+    height: 584px;
+  }
+  .hero__info {
+    height: 240px;
+  }
+  .recipe-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__btn {
+    width: 100%;
+    justify-content: center;
+    height: 56px;
+  }
+  .hero__badge-circle--desktop,
+  .hero__badge-circle--mobile,
+  .hero__badge-circle--tablet {
+    display: none;
+  }
+
+  .hero__badge-circle--extra {
+    display: block;
+    position: absolute;
+    top: 800px;
+    left: 80px;
+    right: auto;
+    bottom: auto;
+    width: 100px;
+    height: 100px;
+    z-index: 5;
+  }
+  .hero__image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-img-desktop,
+  .hero-img-mobile,
+  .hero-img-tablet {
+    display: none;
+  }
+
+  .categories {
+    width: 544px;
+    height: 600px;
+    gap: 0px;
+  }
+  .categories__container {
+    display: flex;
+    width: 544px;
+    height: 500px;
+    flex-wrap: wrap;
+  }
+  .categories__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 165px);
+    row-gap: 20px;
+    width: 100%;
+    height: auto;
+    margin-left: 0px;
+    margin-right: 0px;
+  }
+  .category-card {
+    width: 165px;
+    height: 202px;
+  }
+  .categories__title {
+    width: 270px;
+    font-size: 46px;
+    padding-bottom: 19px;
+  }
+
+  .categories__header {
+    display: contents;
+  }
+
+  .categories__link {
+    width: 100%;
+    max-width: 567px;
+    height: 76px;
+    order: 3;
+    align-self: center;
+    margin-top: 24px;
+  }
+  .categories__link-text {
+    font-size: 18px;
+  }
+  .recipes__header {
+    max-width: 545px;
+  }
+  .recipes {
+    padding-top: 64px;
+  }
+  
+
+
+  .recipes__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .recipe-card__image-wrapper{
+    height: 330px;
+    margin-bottom: 20px;
+  }
+
+  .recipe-card {
+    min-width: 0; /* важливо для grid, щоб картинки не розпирали колонки */
+  }
+
+  .recipe-card__img-box img {
+    width: 100%;
+    height: auto;
+    
+  }
+  .recipes__grid .recipe-card__image-wrapper:last-of-type {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 8px);
+}
+  .recipe-card__img-box .recipe-card__image,
+  .recipe-card__img-box .recipe-card__image-mobile--tablet {
+    display: none;
+  }
+
+  .recipe-card__img-box .recipe-card__image-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* У банері ховаємо планшетну/зайву картинку та повертаємо потрібну */
+  .healthy-banner .healthy-banner__bg--tablet {
+    display: none;
+  }
+
+  .healthy-banner .recipe-card__image-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .healthy-banner{
+    height: 330px;
+  }
 }
