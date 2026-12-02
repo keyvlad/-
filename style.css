@@ -42,7 +42,7 @@ p {
 .header {
   padding: 20px 0;
   background-color: #ffffff;
-  border-bottom: 1px solid #e5e5e5; /* Тонка сіра лінія знизу (якщо потрібна за макетом) */
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .header__container {
@@ -51,10 +51,9 @@ p {
   padding: 0 15px;
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Розставляє блоки: зліва, по центру, справа */
+  justify-content: space-between;
 }
 
-/* Логотип */
 .header__logo {
   font-family: "Lobster", "Pacifico", cursive, sans-serif;
   font-size: 24px;
@@ -64,20 +63,18 @@ p {
   display: inline-block;
 }
 
-/* Навігаційне меню */
 .header__nav {
   display: flex;
-  gap: 40px; /* Відстань між пунктами меню */
+  gap: 40px;
 }
 
 .header__link {
   text-decoration: none;
   color: #000000;
   font-size: 16px;
-  font-weight: 500; /* Medium */
+  font-weight: 500;
 }
 
-/* Іконки соцмереж */
 .header__social {
   display: flex;
   gap: 24px;
@@ -87,7 +84,7 @@ p {
 .instagram-main {
   display: flex;
   align-items: center;
-  justify-content: center;
+
   background: linear-gradient(180deg, #ffffff 0%, #ebf4f8 100%);
 }
 
@@ -500,7 +497,7 @@ p {
 .recipe-card__favorite {
   position: absolute;
   top: 18px;
-  right: 22px;
+  right: 12px;
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -570,16 +567,6 @@ p {
   height: 60px;
 }
 
-.instagram {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  max-width: 1280px;
-  padding: 0 15px;
-  margin: 0 auto;
-}
-
 .instagram__header {
   display: flex;
   flex-direction: column;
@@ -600,7 +587,7 @@ p {
 
 .instagram__gallery {
   display: flex;
-
+  justify-content: space-around;
   padding-bottom: 81px;
   gap: 40px;
 }
@@ -673,7 +660,7 @@ p {
 }
 
 .subscribe__input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 400px #ffffff inset !important; /* залишає фон білим */
+  -webkit-box-shadow: 0 0 0 400px #ffffff inset !important;
 }
 
 .subscribe__title {
@@ -878,13 +865,7 @@ p {
   padding: 0;
   cursor: pointer;
 }
-.header__burger {
-  display: none;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
+
 
 @media (max-width: 1280px) {
   .chef__image {
@@ -910,6 +891,10 @@ p {
 @media (max-width: 992px) {
   .instagram__image-mobile {
     display: flex;
+  }
+  .instagram__gallery {
+    display: flex;
+    justify-content: center;
   }
 
   .recipe-card__favorite {
@@ -1435,10 +1420,9 @@ p {
   .healthy-banner__bg--tablet {
     display: block;
     position: absolute;
-    top: 0; /* або інше значення, щоб підняти вище */
+    top: 0;
   }
 
-  /* Текст і посилання поверх картинки */
   .healthy-banner__title,
   .healthy-banner__link {
     position: relative;
@@ -1706,8 +1690,6 @@ p {
   .recipes {
     padding-top: 64px;
   }
-  
-
 
   .recipes__grid {
     display: grid;
@@ -1715,25 +1697,24 @@ p {
     gap: 16px;
   }
 
-  .recipe-card__image-wrapper{
+  .recipe-card__image-wrapper {
     height: 330px;
     margin-bottom: 20px;
   }
 
   .recipe-card {
-    min-width: 0; /* важливо для grid, щоб картинки не розпирали колонки */
+    min-width: 0;
   }
 
   .recipe-card__img-box img {
     width: 100%;
     height: auto;
-    
   }
   .recipes__grid .recipe-card__image-wrapper:last-of-type {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc(50% - 8px);
-}
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
+  }
   .recipe-card__img-box .recipe-card__image,
   .recipe-card__img-box .recipe-card__image-mobile--tablet {
     display: none;
@@ -1746,7 +1727,6 @@ p {
     object-fit: cover;
   }
 
-  /* У банері ховаємо планшетну/зайву картинку та повертаємо потрібну */
   .healthy-banner .healthy-banner__bg--tablet {
     display: none;
   }
@@ -1756,7 +1736,81 @@ p {
     width: 100%;
     height: auto;
   }
-  .healthy-banner{
+  .healthy-banner {
     height: 330px;
+  }
+  .recipe-card__favorite-icon {
+    left: 60px;
+  }
+  .recipe-card__img-box {
+    position: relative;
+  }
+
+  .recipe-card__img-box .recipe-card__favorite {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .instagram__header {
+    padding: 0 16px;
+  }
+
+  .instagram__text {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .instagram__gallery .instagram__image,
+  .instagram__gallery .instagram__image--tablet {
+    display: none;
+  }
+
+  .instagram__gallery .instagram__image-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .instagram__title {
+    text-align: center;
+  }
+
+  .recipe-feed__inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .recipe-feed__list {
+    min-width: 0;
+  }
+
+  .recipe-feed__list .food-card__img,
+  .recipe-feed__list .food-card__img--tablet,
+  .recipe-feed__list .recipe-card__meta-icon,
+  .recipe-feed__list .recipe-card__meta-icon--tablet {
+    display: none;
+  }
+
+  .recipe-feed__list .food-card__img-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .recipe-feed__list .recipe-card__meta-icon--mobile {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .instagram__button {
+    display: flex;
+    align-self: center;
+    margin-bottom: 0px;
+  }
+
+  .recipe-feed {
+    padding-top: 90px;
   }
 }
